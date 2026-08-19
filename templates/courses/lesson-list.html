@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Lesson list{% endblock %}
+
+{% block content %}
+    <h1>Lesson list</h1>
+
+    <ul>
+        {% for lesson in lessons %}
+            <li>{{ lesson.title }}</li>
+        {% empty %}
+            <li>There is no lessons</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

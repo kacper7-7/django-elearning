@@ -1,10 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Course list{% endblock %}
+
+{% block content %}
+    <h1>Course list</h1>
+    
+    <ul>
+        {% for course in courses %}
+            <li>{{ course.title }}</li>
+            <li>{{ course.description }}</li>
+            <li>{{ course.created_at }}</li>
+            <li>
+                {% for lesson in course.lessons.all %}
+                    {{ lesson.title }}
+                {% empty %}
+                    There is no lessons for this course
+                {% endfor %}
+            </li>
+        {% empty %}
+            There is no course
+        {% endfor %}
+    </ul>
+{% endblock %}
