@@ -1,0 +1,60 @@
+[
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Podstawy programowania w Pythonie",
+      "description": "Idealny kurs na start. Poznaj podstawy składni, pętle i funkcje w języku Python.",
+      "created_at": "2026-08-10T12:00:00Z"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "title": "Nowoczesne API z Django REST i HTMX",
+      "description": "Zbuduj szybką, hybrydową aplikację bez pisania skomplikowanego kodu w JavaScript.",
+      "created_at": "2026-08-15T10:30:00Z"
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1,
+    "fields": {
+      "course": 1,
+      "title": "Instalacja środowiska i pierwszy skrypt",
+      "video_url": "https://www.youtube.com/watch?v=kqtD5dpn9C8",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 2,
+    "fields": {
+      "course": 1,
+      "title": "Zmienne i typy danych",
+      "video_url": "https://www.youtube.com/watch?v=vV68L_M21k8",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 3,
+    "fields": {
+      "course": 2,
+      "title": "Czym jest REST API?",
+      "video_url": "https://www.youtube.com/watch?v=-MTSQjw5DrM",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 4,
+    "fields": {
+      "course": 2,
+      "title": "Konfiguracja DRF w projekcie",
+      "video_url": "https://www.youtube.com/watch?v=zJDVKN6k-4c",
+      "order": 2
+    }
+  }
+]
