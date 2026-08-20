@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Delete lesson{% endblock %}
+
+{% block content %}
+    <h1>Delete lesson: {{ lesson.title }}</h1>
+    <p>Are you sure you want delete this lesson "{{lesson.title}}"</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, delete</button>
+        <a href="{% url 'course:lesson-list' %}">Cancel</a>
+    </form>
+
+{% endblock %}

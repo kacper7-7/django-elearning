@@ -1,10 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Lesson detail{% endblock %}
+
+{% block content %}
+    <h1>Lesson detail: {{ lesson }}</h1>
+    <ul>
+        <li>{{lesson.title}}</li>
+        <li>{{lesson.video_url}}</li>
+        <li>{{lesson.order}}</li>
+        <li>{{lesson.course}}</li>
+    </ul>
+
+{% endblock %}

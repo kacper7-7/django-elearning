@@ -4,6 +4,7 @@
 
 {% block content %}
     <h1>Course list</h1>
+    <a href="{% url 'course:course-create' %}">Create</a>
     
     <ul>
         {% for course in courses %}
@@ -17,6 +18,8 @@
                     There is no lessons for this course
                 {% endfor %}
             </li>
+            <a href="{% url 'course:course-update' course.pk %}">Update</a>
+            <a href="{% url 'course:course-delete' course.pk %}">Delete</a>
         {% empty %}
             There is no course
         {% endfor %}

@@ -3,10 +3,11 @@
 {% block title %}Create course{% endblock %}
 
 {% block content %}
-    <h1>{% if object %}Edit course{% else %}Create course</h1>
+    <h1>{% if object %}Edit course{% else %}Create course{% endif %}</h1>
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit"></button>
+        <button type="submit">{% if object %}Edit{% else %}Create{% endif %}</button>
+        <a href="{% url 'course:course-list' %}">Back to the list </a>
     </form>
 {% endblock %}

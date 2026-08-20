@@ -4,10 +4,12 @@
 
 {% block content %}
     <h1>Lesson list</h1>
-
+    <a href="{% url 'course:lesson-create'%}">Create</a>
     <ul>
         {% for lesson in lessons %}
             <li>{{ lesson.title }}</li>
+            <a href="{% url 'course:lesson-update' lesson.pk%}">Update</a>
+            <a href="{% url 'course:lesson-delete' lesson.pk%}">Delete</a>
         {% empty %}
             <li>There is no lessons</li>
         {% endfor %}
