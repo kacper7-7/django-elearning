@@ -1,0 +1,23 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.main-page {
+    display: flex;
+    height: 100vh;
+    padding: 0px;
+    margin: 0;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+    background-color: cornflowerblue;
+    padding: 40px 50px;
+    margin: 0;
+}
+
+.main-content {
+    padding: 20px;
+}
