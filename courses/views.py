@@ -20,13 +20,13 @@ class CourseDetailView(generic.DetailView):
 class CourseCreateView(generic.CreateView):
     model = Course
     template_name = "courses/course-create.html"
-    form_class = CourseCreateFrom
+    form_class = CourseCreateForm
     success_url = reverse_lazy("course:course-list")
 
 class CourseUpdateView(generic.UpdateView):
     model = Course
     template_name = "courses/course-create.html"
-    form_class = CourseCreateFrom
+    form_class = CourseCreateForm
     success_url = reverse_lazy("course:course-list")
 
 class CourseDeleteView(generic.DeleteView):
@@ -46,7 +46,7 @@ class LessonListView(generic.ListView):
 class LessonDetailView(generic.DetailView):
     model = Course
     template_name = "courses/lesson-detail.html"
-    context_object_name = "course"
+    context_object_name = "lesson"
 
 class LessonCreateView(generic.CreateView):
     model = Course
@@ -62,7 +62,7 @@ class LessonUpdateView(generic.UpdateView):
 
 class LessonDeleteView(generic.DeleteView):
     model = Course
-    template_name = "courses/lesson-confirm_delete.html"
+    template_name = "courses/lesson-confirm-delete.html"
     success_url = reverse_lazy("course:lesson-list")
 
 
