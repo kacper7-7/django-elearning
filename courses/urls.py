@@ -5,7 +5,7 @@ from courses.views import CourseListView, LessonListView, CourseDeleteView, Cour
 app_name = "course"
 
 urlpatterns = [
-    path("courses/", CourseListView.as_view(), name="course-list"),
+    path("", CourseListView.as_view(), name="course-list"),
     path("courses/<int:pk>/", CourseDetailView.as_view(), name="course-detail"),
     path("courses/create/", CourseCreateView.as_view(), name="course-create"),
     path("courses/<int:pk>/update/", CourseUpdateView.as_view(), name="course-update"),
