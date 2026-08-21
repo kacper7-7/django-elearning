@@ -10,8 +10,29 @@
             <li>{{ lesson.title }}</li>
             <a href="{% url 'course:lesson-update' lesson.pk%}">Update</a>
             <a href="{% url 'course:lesson-delete' lesson.pk%}">Delete</a>
+            <button onclick="completeLesson({{ lesson.id }}, this)">Finish lesson</button>
         {% empty %}
             <li>There is no lessons</li>
         {% endfor %}
     </ul>
+    <script>
+    function completeLesson(lessonId, btn) {
+    fetch(`/api/lessons/${lessonId}/complete-lesson/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            btn.innerText = "Ukończono!";
+            btn.style.backgroundColor = "green";
+            btn.style.color = "white";
+            btn.disabled = true;
+        }
+    });
+}
+</script>
 {% endblock %}

@@ -142,3 +142,6 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
+
+LOGIN_REDIRECT_URL = "course:course-list"
+LOGOUT_REDIRECT_URL = "course:course-list"
